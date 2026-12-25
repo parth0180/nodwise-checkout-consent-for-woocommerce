@@ -64,6 +64,13 @@ PDFs are generated in `wp-content/uploads/wcca-consents/` with unguessable filen
 
 By default, once a customer signs during a browser session they are not asked again until checkout completes. You can force the consent prompt on every checkout via **Settings > Ask for Consent Every Time**.
 
+== Screenshots ==
+
+1. Admin dashboard with customers, orders and signed consents.
+2. Signature pad shown to customers before checkout.
+3. Consent template editor with placeholders.
+4. Signed PDF download for the order.
+
 == Changelog ==
 
 = 1.2.1 =

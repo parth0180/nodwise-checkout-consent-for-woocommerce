@@ -36,24 +36,24 @@ Whether you need a **WooCommerce consent form**, a **WooCommerce digital signatu
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshot-1.png" alt="WooCommerce Checkout Consent Admin Dashboard" width="100%"/>
+      <img src=".wordpress-org/screenshot-1.png" alt="WooCommerce Checkout Consent Admin Dashboard" width="100%"/>
       <br/><br/>
       <sub><b>📊 Admin Dashboard</b> — See all customers, orders, signatures, and consent activity at a glance.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshot-2.png" alt="WooCommerce Digital Signature Pad at Checkout" width="100%"/>
+      <img src=".wordpress-org/screenshot-2.png" alt="WooCommerce Digital Signature Pad at Checkout" width="100%"/>
       <br/><br/>
       <sub><b>✍️ Signature Pad</b> — Customers sign with their mouse or finger before completing checkout.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshot-3.png" alt="WooCommerce Consent Template Editor" width="100%"/>
+      <img src=".wordpress-org/screenshot-3.png" alt="WooCommerce Consent Template Editor" width="100%"/>
       <br/><br/>
       <sub><b>📝 Consent Template</b> — Fully customizable agreement with dynamic placeholders.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshot-4.png" alt="Signed PDF Download on WooCommerce Order Page" width="100%"/>
+      <img src=".wordpress-org/screenshot-4.png" alt="Signed PDF Download on WooCommerce Order Page" width="100%"/>
       <br/><br/>
       <sub><b>📄 PDF Download</b> — Customers can download their signed consent from the order page or My Account.</sub>
     </td>
