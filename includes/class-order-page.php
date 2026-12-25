@@ -55,7 +55,7 @@ class WCCA_Order_Page
         if (!$sig) {
             $actions['wcca_sign'] = array(
                 'url' => esc_url(wc_get_endpoint_url('order-consent', $order->get_id(), wc_get_page_permalink('myaccount'))),
-                'name' => esc_html__('Sign Consent', 'checkout-consent-for-woocommerce'),
+                'name' => esc_html__('Sign Consent', 'nodwise-checkout-consent-for-woocommerce'),
             );
         }
 
@@ -81,7 +81,7 @@ class WCCA_Order_Page
                 'wcca-signature-pad',
                 WCCA_PLUGIN_URL . 'assets/js/signature-pad.min.js',
                 array(),
-                '4.1.7',
+                '5.1.3',
                 true
             );
 
@@ -113,6 +113,15 @@ class WCCA_Order_Page
                 'already_consented' => $already_consented,
                 'ask_every_time'    => (int) get_option( 'wcca_ask_consent_every_time', 0 ),
             ));
+
+            // Session consent is valid — pre-set hidden field and unlock Place Order immediately.
+            if ( is_checkout() && $already_consented ) {
+                wp_add_inline_script(
+                    'wcca-frontend',
+                    "jQuery(function($){ $('#wcca_checkout_consent').val('1'); $('#place_order').prop('disabled', false).removeClass('wcca-consent-pending'); });",
+                    'before'
+                );
+            }
         }
 
     // ── Consent page (My Account endpoint) ───────────────────────────────────
@@ -122,14 +131,14 @@ class WCCA_Order_Page
         $order_id = absint(get_query_var('order-consent'));
 
         if (!$order_id) {
-            echo '<p>' . esc_html__('No order specified.', 'checkout-consent-for-woocommerce') . '</p>';
+            echo '<p>' . esc_html__('No order specified.', 'nodwise-checkout-consent-for-woocommerce') . '</p>';
             return;
         }
 
         $order = wc_get_order($order_id);
 
         if (!$order || (int) $order->get_customer_id() !== get_current_user_id()) {
-            echo '<p>' . esc_html__('Access denied.', 'checkout-consent-for-woocommerce') . '</p>';
+            echo '<p>' . esc_html__('Access denied.', 'nodwise-checkout-consent-for-woocommerce') . '</p>';
             return;
         }
 
@@ -230,59 +239,50 @@ class WCCA_Order_Page
         <div id="wcca-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="wcca-modal-title">
             <div id="wcca-modal">
                 <div id="wcca-modal-header">
-                    <h2 id="wcca-modal-title"><?php esc_html_e('Consent Required', 'checkout-consent-for-woocommerce'); ?></h2>
-                    <p><?php esc_html_e('Please review and sign below to continue.', 'checkout-consent-for-woocommerce'); ?></p>
+                    <h2 id="wcca-modal-title"><?php esc_html_e('Consent Required', 'nodwise-checkout-consent-for-woocommerce'); ?></h2>
+                    <p><?php esc_html_e('Please review and sign below to continue.', 'nodwise-checkout-consent-for-woocommerce'); ?></p>
                 </div>
 
                 <?php if ($already_signed): ?>
                     <div class="wcca-modal-success">
                         <div style="font-size:48px;margin-bottom:8px;">✅</div>
-                        <strong><?php esc_html_e('Consent Already Signed', 'checkout-consent-for-woocommerce'); ?></strong>
-                        <p><?php esc_html_e('Your consent for this session has been recorded.', 'checkout-consent-for-woocommerce'); ?></p>
+                        <strong><?php esc_html_e('Consent Already Signed', 'nodwise-checkout-consent-for-woocommerce'); ?></strong>
+                        <p><?php esc_html_e('Your consent for this session has been recorded.', 'nodwise-checkout-consent-for-woocommerce'); ?></p>
                         <button id="wcca-modal-proceed" class="wcca-modal-btn-primary" type="button">
-                            <?php esc_html_e('Continue to Checkout', 'checkout-consent-for-woocommerce'); ?>
+                            <?php esc_html_e('Continue to Checkout', 'nodwise-checkout-consent-for-woocommerce'); ?>
                         </button>
                     </div>
-                    <?php if (is_checkout()): ?>
-                    <script>
-                    jQuery(function($){
-                        // Session consent is valid — pre-set hidden field and unlock Place Order immediately
-                        $('#wcca_checkout_consent').val('1');
-                        $('#place_order').prop('disabled', false).removeClass('wcca-consent-pending');
-                    });
-                    </script>
-                    <?php endif; ?>
                 <?php else: ?>
                     <form id="wcca-cart-consent-form" novalidate>
 
                         <div class="wcca-modal-section">
                             <h3>
-                                <?php esc_html_e('Your Information', 'checkout-consent-for-woocommerce'); ?>
-                                <span class="wcca-auto-tag"><?php esc_html_e('Auto-filled', 'checkout-consent-for-woocommerce'); ?></span>
+                                <?php esc_html_e('Your Information', 'nodwise-checkout-consent-for-woocommerce'); ?>
+                                <span class="wcca-auto-tag"><?php esc_html_e('Auto-filled', 'nodwise-checkout-consent-for-woocommerce'); ?></span>
                             </h3>
                             <div class="wcca-modal-grid">
                                 <div class="wcca-modal-field">
                                     <label
-                                        for="wcca-c-firstname"><?php esc_html_e('First Name', 'checkout-consent-for-woocommerce'); ?></label>
+                                        for="wcca-c-firstname"><?php esc_html_e('First Name', 'nodwise-checkout-consent-for-woocommerce'); ?></label>
                                     <input type="text" id="wcca-c-firstname" name="first_name" autocomplete="given-name" required>
                                 </div>
                                 <div class="wcca-modal-field">
-                                    <label for="wcca-c-lastname"><?php esc_html_e('Last Name', 'checkout-consent-for-woocommerce'); ?></label>
+                                    <label for="wcca-c-lastname"><?php esc_html_e('Last Name', 'nodwise-checkout-consent-for-woocommerce'); ?></label>
                                     <input type="text" id="wcca-c-lastname" name="last_name" autocomplete="family-name" required>
                                 </div>
                                 <div class="wcca-modal-field">
-                                    <label for="wcca-c-email"><?php esc_html_e('Email', 'checkout-consent-for-woocommerce'); ?></label>
+                                    <label for="wcca-c-email"><?php esc_html_e('Email', 'nodwise-checkout-consent-for-woocommerce'); ?></label>
                                     <input type="email" id="wcca-c-email" name="email" autocomplete="email" required>
                                 </div>
                                 <div class="wcca-modal-field">
-                                    <label for="wcca-c-phone"><?php esc_html_e('Phone', 'checkout-consent-for-woocommerce'); ?></label>
+                                    <label for="wcca-c-phone"><?php esc_html_e('Phone', 'nodwise-checkout-consent-for-woocommerce'); ?></label>
                                     <input type="tel" id="wcca-c-phone" name="phone" autocomplete="tel">
                                 </div>
                             </div>
                         </div>
 
                         <div class="wcca-modal-section">
-                            <h3><?php esc_html_e('Consent Declaration', 'checkout-consent-for-woocommerce'); ?></h3>
+                            <h3><?php esc_html_e('Consent Declaration', 'nodwise-checkout-consent-for-woocommerce'); ?></h3>
                             <?php
 
                             $template = get_option(
@@ -330,23 +330,23 @@ class WCCA_Order_Page
 
                         <div class="wcca-modal-section">
                             <h3>
-                                <?php esc_html_e('Digital Signature', 'checkout-consent-for-woocommerce'); ?>
-                                <span class="wcca-required"><?php esc_html_e('Required', 'checkout-consent-for-woocommerce'); ?></span>
+                                <?php esc_html_e('Digital Signature', 'nodwise-checkout-consent-for-woocommerce'); ?>
+                                <span class="wcca-required"><?php esc_html_e('Required', 'nodwise-checkout-consent-for-woocommerce'); ?></span>
                             </h3>
                             <p class="wcca-hint">
-                                <?php esc_html_e('Draw your signature using your mouse or finger.', 'checkout-consent-for-woocommerce'); ?></p>
+                                <?php esc_html_e('Draw your signature using your mouse or finger.', 'nodwise-checkout-consent-for-woocommerce'); ?></p>
                             <div class="wcca-modal-sig-container" id="wcca-modal-sig-wrap" role="img"
-                                aria-label="<?php esc_attr_e('Signature drawing area', 'checkout-consent-for-woocommerce'); ?>">
+                                aria-label="<?php esc_attr_e('Signature drawing area', 'nodwise-checkout-consent-for-woocommerce'); ?>">
                                 <canvas id="wcca-modal-canvas"></canvas>
                                 <div class="wcca-sig-placeholder" id="wcca-modal-placeholder" aria-hidden="true">
                                     <span>✍</span>
-                                    <?php esc_html_e('Sign here', 'checkout-consent-for-woocommerce'); ?>
+                                    <?php esc_html_e('Sign here', 'nodwise-checkout-consent-for-woocommerce'); ?>
                                 </div>
                             </div>
                             <div class="wcca-sig-actions">
                                 <button type="button" id="wcca-modal-clear" class="wcca-modal-btn-outline"
-                                    aria-label="<?php esc_attr_e('Clear signature', 'checkout-consent-for-woocommerce'); ?>">
-                                    <?php esc_html_e('Clear', 'checkout-consent-for-woocommerce'); ?>
+                                    aria-label="<?php esc_attr_e('Clear signature', 'nodwise-checkout-consent-for-woocommerce'); ?>">
+                                    <?php esc_html_e('Clear', 'nodwise-checkout-consent-for-woocommerce'); ?>
                                 </button>
                                 <span id="wcca-modal-sig-status" class="wcca-sig-status" aria-live="polite"></span>
                             </div>
@@ -358,10 +358,10 @@ class WCCA_Order_Page
 
                         <div class="wcca-modal-footer">
                             <button type="button" id="wcca-modal-cancel" class="wcca-modal-btn-outline">
-                                <?php esc_html_e('Cancel', 'checkout-consent-for-woocommerce'); ?>
+                                <?php esc_html_e('Cancel', 'nodwise-checkout-consent-for-woocommerce'); ?>
                             </button>
                             <button type="submit" id="wcca-modal-submit" class="wcca-modal-btn-primary" disabled>
-                                <?php esc_html_e('Sign & Continue', 'checkout-consent-for-woocommerce'); ?>
+                                <?php esc_html_e('Sign & Continue', 'nodwise-checkout-consent-for-woocommerce'); ?>
                             </button>
                         </div>
 

@@ -5,7 +5,7 @@ class WCCA_Checkout_Validation {
 
     public static function init() {
         add_action( 'woocommerce_checkout_process', array( __CLASS__, 'validate_consent' ) );
-        add_action( 'wp_footer',                    array( __CLASS__, 'disable_place_order_button' ) );
+        add_action( 'wp_enqueue_scripts',           array( __CLASS__, 'disable_place_order_button' ), 1000 );
     }
 
     /**
@@ -41,7 +41,7 @@ class WCCA_Checkout_Validation {
 
         if ( empty( $already_signed ) || $consent_posted !== '1' ) {
             wc_add_notice(
-                __( 'Please sign the consent form before placing your order.', 'checkout-consent-for-woocommerce' ),
+                __( 'Please sign the consent form before placing your order.', 'nodwise-checkout-consent-for-woocommerce' ),
                 'error'
             );
             // Stop checkout flow
@@ -71,12 +71,13 @@ class WCCA_Checkout_Validation {
         if ( ! $ask_every_time && $already_signed ) {
             return; // button stays enabled — user has already consented
         }
-        ?>
-        <script>
-            jQuery(function ($) {
-                $('#place_order').prop('disabled', true);
-            });
-        </script>
-        <?php
+
+        if ( wp_script_is( 'wcca-frontend', 'enqueued' ) ) {
+            wp_add_inline_script(
+                'wcca-frontend',
+                "jQuery(function ($) { $('#place_order').prop('disabled', true); });",
+                'before'
+            );
+        }
     }
 }

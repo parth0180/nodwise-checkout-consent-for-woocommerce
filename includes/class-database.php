@@ -19,32 +19,37 @@ class WCCA_Database
 
         $charset = $wpdb->get_charset_collate();
 
-        $sql_signatures = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}wcca_signatures (
-            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            order_id    BIGINT UNSIGNED NOT NULL,
-            customer_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+        $table_signatures = $wpdb->prefix . 'wcca_signatures';
+        $table_logs = $wpdb->prefix . 'wcca_consent_logs';
+
+        // Keep this CREATE TABLE syntax in dbDelta()'s expected format. In
+        // particular, do not add IF NOT EXISTS: dbDelta() parses the table name.
+        $sql_signatures = "CREATE TABLE {$table_signatures} (
+            id          bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            order_id    bigint(20) unsigned NOT NULL,
+            customer_id bigint(20) unsigned NOT NULL DEFAULT 0,
             first_name  VARCHAR(100)    NOT NULL DEFAULT '',
             last_name   VARCHAR(100)    NOT NULL DEFAULT '',
             email       VARCHAR(200)    NOT NULL DEFAULT '',
             phone       VARCHAR(50)     NOT NULL DEFAULT '',
-            address     TEXT            NOT NULL DEFAULT '',
-            signature   LONGTEXT        NOT NULL,
-            signed_at   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            address     text NOT NULL,
+            signature   longtext NOT NULL,
+            signed_at   datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             ip_address  VARCHAR(45)     NOT NULL DEFAULT '',
             user_agent  VARCHAR(500)    NOT NULL DEFAULT '',
             pdf_path    VARCHAR(500)    NOT NULL DEFAULT '',
-            PRIMARY KEY (id),
-            KEY idx_order_id    (order_id),
+            PRIMARY KEY  (id),
+            KEY idx_order_id (order_id),
             KEY idx_customer_id (customer_id)
         ) {$charset};";
 
-        $sql_logs = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}wcca_consent_logs (
-            id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            signature_id BIGINT UNSIGNED NOT NULL,
+        $sql_logs = "CREATE TABLE {$table_logs} (
+            id           bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            signature_id bigint(20) unsigned NOT NULL,
             action       VARCHAR(50)     NOT NULL,
-            performed_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            performed_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             ip_address   VARCHAR(45)     NOT NULL DEFAULT '',
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             KEY idx_signature_id (signature_id)
         ) {$charset};";
 

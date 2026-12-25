@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall handler for WooCommerce Checkout Consent.
+ * Uninstall handler for Nodwise Checkout Consent for WooCommerce.
  *
  * Removes plugin settings on uninstall. Signature/consent records are
  * intentionally preserved because they may be legally significant; remove the

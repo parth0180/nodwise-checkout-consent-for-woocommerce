@@ -106,11 +106,11 @@ class WCCA_Export_Import
         $tmp_name = isset($_FILES['wcca_import_file']['tmp_name']) ? sanitize_text_field(wp_unslash($_FILES['wcca_import_file']['tmp_name'])) : '';
 
         if ('' === $tmp_name) {
-            return array('type' => 'error', 'message' => __('No file uploaded.', 'checkout-consent-for-woocommerce'));
+            return array('type' => 'error', 'message' => __('No file uploaded.', 'nodwise-checkout-consent-for-woocommerce'));
         }
 
         if (!is_uploaded_file($tmp_name)) {
-            return array('type' => 'error', 'message' => __('Invalid file upload.', 'checkout-consent-for-woocommerce'));
+            return array('type' => 'error', 'message' => __('Invalid file upload.', 'nodwise-checkout-consent-for-woocommerce'));
         }
 
         require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -119,14 +119,14 @@ class WCCA_Export_Import
 
         $contents = $wp_filesystem ? $wp_filesystem->get_contents($tmp_name) : false;
         if (false === $contents || '' === $contents) {
-            return array('type' => 'error', 'message' => __('Could not read file.', 'checkout-consent-for-woocommerce'));
+            return array('type' => 'error', 'message' => __('Could not read file.', 'nodwise-checkout-consent-for-woocommerce'));
         }
 
         $lines = preg_split('/\r\n|\r|\n/', $contents);
         $lines = array_values(array_filter((array) $lines, static fn($l) => '' !== trim($l)));
 
         if (empty($lines)) {
-            return array('type' => 'error', 'message' => __('CSV file is empty.', 'checkout-consent-for-woocommerce'));
+            return array('type' => 'error', 'message' => __('CSV file is empty.', 'nodwise-checkout-consent-for-woocommerce'));
         }
 
         $header   = array_map('trim', str_getcsv(array_shift($lines)));
@@ -137,7 +137,7 @@ class WCCA_Export_Import
                 return array(
                     'type'    => 'error',
                     /* translators: %s: required CSV column name. */
-                    'message' => sprintf(__('Missing required column: %s', 'checkout-consent-for-woocommerce'), $col),
+                    'message' => sprintf(__('Missing required column: %s', 'nodwise-checkout-consent-for-woocommerce'), $col),
                 );
             }
         }
@@ -186,7 +186,7 @@ class WCCA_Export_Import
 
         $message = sprintf(
             /* translators: 1: number of imported records, 2: number of skipped records. */
-            __('Import complete: %1$d records imported, %2$d skipped (already exist or invalid).', 'checkout-consent-for-woocommerce'),
+            __('Import complete: %1$d records imported, %2$d skipped (already exist or invalid).', 'nodwise-checkout-consent-for-woocommerce'),
             $imported,
             $skipped
         );
