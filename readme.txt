@@ -4,7 +4,7 @@ Tags: woocommerce, consent, signature, checkout, gdpr
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ This plugin requires the WooCommerce plugin to be installed and active.
 
 == Source code ==
 
-The complete, human-readable source code of this plugin is publicly maintained on GitHub: https://github.com/parth0180/checkout-consent-for-woocommerce
+The complete, human-readable source code of this plugin is publicly maintained on GitHub: https://github.com/parth0180/nodwise-checkout-consent-for-woocommerce
 
 This plugin ships no build step. All PHP, JavaScript (`assets/js/admin.js`, `assets/js/frontend.js`) and CSS (`assets/css/`) files are included unminified in the plugin, apart from the third-party library below.
 

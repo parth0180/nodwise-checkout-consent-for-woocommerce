@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/digital-signature (3).png" alt="Checkout Consent for WooCommerce" width="160"/>
+<img src=".github/logo.png" alt="Nodwise Checkout Consent for WooCommerce" width="160"/>
 
-# Checkout Consent for WooCommerce
+# Nodwise Checkout Consent for WooCommerce
 
 **The easiest way to add a digital consent form & signature to WooCommerce checkout.**  
 *Require customers to review and sign a consent agreement before every order — and generate a signed PDF record automatically.*
 
 <p>
-  <img src="https://img.shields.io/badge/stable-1.2.0-22c55e?style=flat-square" alt="Stable 1.2.0"/>
+   <img src="https://img.shields.io/badge/stable-1.2.2-22c55e?style=flat-square" alt="Stable 1.2.2"/>
   <img src="https://img.shields.io/badge/WordPress-6.0%2B-21759B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress 6.0+"/>
   <img src="https://img.shields.io/badge/WooCommerce-required-96588A?style=flat-square&logo=woocommerce&logoColor=white" alt="WooCommerce Required"/>
   <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.0+"/>
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/License-GPLv2-3b82f6?style=flat-square" alt="GPLv2"/>
 </p>
 
-**[WordPress.org Plugin Page](https://wordpress.org/plugins/woocommerce-checkout-consent/)** &nbsp;·&nbsp; **[Report a Bug](https://github.com/parthodhvani/woocommerce-checkout-consent/issues)** &nbsp;·&nbsp; **[Request a Feature](https://github.com/parthodhvani/woocommerce-checkout-consent/issues)**
+**[WordPress.org Plugin Page](https://wordpress.org/plugins/nodwise-checkout-consent-for-woocommerce/)** &nbsp;·&nbsp; **[Report a Bug](https://github.com/parth0180/nodwise-checkout-consent-for-woocommerce/issues)** &nbsp;·&nbsp; **[Request a Feature](https://github.com/parth0180/nodwise-checkout-consent-for-woocommerce/issues)**
 
 </div>
 
@@ -86,7 +86,7 @@ Whether you need a **WooCommerce consent form**, a **WooCommerce digital signatu
 3. Ensure WooCommerce is installed and active
 
 ### Manual Upload
-1. Download the `.zip` and upload the `woocommerce-checkout-consent` folder to `/wp-content/plugins/`
+1. Download the `.zip` and upload the `nodwise-checkout-consent-for-woocommerce` folder to `/wp-content/plugins/`
 2. Activate through **Plugins → Installed Plugins**
 
 ### After Activation
@@ -180,8 +180,7 @@ This plugin is built for any WooCommerce store that needs customers to formally 
 - ✅ **Fixed** — Customer signature image is now correctly embedded in the generated PDF
 - ✅ **Fixed** — Removed deprecated `utf8_decode()` call for PHP 8.2+ compatibility
 - ✅ **Fixed** — Corrected malformed markup and an escaped nonce field on the My Account consent form
-- 🔄 **Changed** — Unified the text domain to `woocommerce-checkout-consent`
-- 🔄 **Changed** — Removed remote Google Fonts requests; UI now uses bundled/system fonts
+- 🔄 **Changed** — Unified the text domain to `nodwise-checkout-consent-for-woocommerce`- 🔄 **Changed** — Removed remote Google Fonts requests; UI now uses bundled/system fonts
 - ⭐ **Added** — WooCommerce HPOS compatibility declaration
 - ⭐ **Added** — `readme.txt` and `uninstall.php` for WordPress.org compliance
 
@@ -231,6 +230,6 @@ Released under the [GNU General Public License v2.0](https://www.gnu.org/license
 
 Made with ❤️ for WooCommerce stores that take compliance seriously.
 
-**[WordPress.org Plugin Page](https://wordpress.org/plugins/woocommerce-checkout-consent/)** &nbsp;·&nbsp; **[Report a Bug](https://github.com/parthodhvani/woocommerce-checkout-consent/issues)** &nbsp;·&nbsp; **[Request a Feature](https://github.com/parthodhvani/woocommerce-checkout-consent/issues)**
+**[WordPress.org Plugin Page](https://wordpress.org/plugins/nodwise-checkout-consent-for-woocommerce/)** &nbsp;·&nbsp; **[Report a Bug](https://github.com/parth0180/nodwise-checkout-consent-for-woocommerce/issues)** &nbsp;·&nbsp; **[Request a Feature](https://github.com/parth0180/nodwise-checkout-consent-for-woocommerce/issues)**
 
 </div>
